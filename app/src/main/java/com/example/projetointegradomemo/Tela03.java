@@ -6,6 +6,8 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -20,10 +22,12 @@ import java.util.Collections;
 
 public class Tela03 extends AppCompatActivity implements View.OnClickListener, Runnable {
     private TextView textoDoNome;
+    private Button btn1, btn2;
     private ImageView img1, img2, img3, img4, img5, img6, img7, img8;
     private ImageView imgTocado1, imgTocado2;
     private int imagemImgTocado1, imagemImgTocado2, contaToque;
     private Handler handler;
+    private EditText caixaNome;
 
     private ArrayList<Integer> lista;
 
@@ -32,6 +36,11 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener, R
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tela03);
+        caixaNome = findViewById(R.id.editTextText);
+        btn1 = findViewById(R.id.button3);
+        btn1.setOnClickListener(this);
+        btn2 = findViewById(R.id.button4);
+        btn2.setOnClickListener(this);
 
         textoDoNome = findViewById(R.id.textView3);
         Intent i = getIntent();
@@ -114,6 +123,19 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener, R
 
     @Override
     public void onClick(View view) {
+
+        if(view == btn1){
+            Intent i = new Intent(this, Tela03.class);
+            Bundle caixa = new Bundle();
+            caixa.putString("nome", caixaNome.getText().toString());
+            i.putExtras(caixa);
+            startActivity(i);
+        }
+        if(view == btn2){
+            Intent r = new Intent(this, Tela04Activity.class);
+            startActivity(r);
+        }
+
         contaToque++;
         if(view == img1){
             img1.setImageResource(lista.get(0));
