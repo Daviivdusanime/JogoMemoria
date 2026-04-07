@@ -93,7 +93,7 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener, R
     }
 
     public void compara(int imagem1, int imagem2){
-        contaToque =0;
+        contaToque = 0;
         if(imagem1 == imagem2)
         {
             imgTocado1.setBackgroundColor(Color.GREEN);
@@ -133,6 +133,9 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener, R
         }
         if(view == btn2){
             Intent r = new Intent(this, Tela04Activity.class);
+            Bundle jogo = new Bundle();
+            jogo.putInt("Tentativa", contaToque);
+            r.putExtras(jogo);
             startActivity(r);
         }
 
