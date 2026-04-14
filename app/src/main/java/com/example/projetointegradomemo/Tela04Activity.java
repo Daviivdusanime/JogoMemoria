@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class Tela04Activity extends AppCompatActivity implements View.OnClickListener {
 
-    EditText contaJogo;
+    TextView contaJogo;
     Button btn;
 
     @SuppressLint({"WrongViewCast", "MissingInflatedId"})
@@ -29,15 +30,16 @@ public class Tela04Activity extends AppCompatActivity implements View.OnClickLis
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
         contaJogo = findViewById(R.id.textView6);
         btn = findViewById(R.id.button5);
         btn.setOnClickListener(this);
         Intent i = getIntent();
         if(i != null){
-            Bundle caixa = new Bundle();
-            caixa = i.getExtras();
-            if(caixa != null){
-                contaJogo.setText(caixa.getString("Tentativa").toString());
+            Bundle jogo = new Bundle();
+            jogo = i.getExtras();
+            if(jogo != null){
+                contaJogo.setText(Integer.toString(jogo.getInt("Tentativa")));
             }
         }
     }

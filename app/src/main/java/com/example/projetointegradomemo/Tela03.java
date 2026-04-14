@@ -25,7 +25,7 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener, R
     private Button btn1, btn2;
     private ImageView img1, img2, img3, img4, img5, img6, img7, img8;
     private ImageView imgTocado1, imgTocado2;
-    private int imagemImgTocado1, imagemImgTocado2, contaToque;
+    private int imagemImgTocado1, imagemImgTocado2, contaToque, contJogada = -1 ;
     private Handler handler;
     private EditText caixaNome;
 
@@ -48,7 +48,7 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener, R
             Bundle caixa = new Bundle();
             caixa = i.getExtras();
             if(caixa != null){
-                textoDoNome.setText(caixa.getString("nome"));
+                textoDoNome.setText(caixa.getString("nome").toString());
             }
         }
         img1 = findViewById(R.id.imageView2);
@@ -134,7 +134,7 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener, R
         if(view == btn2){
             Intent r = new Intent(this, Tela04Activity.class);
             Bundle jogo = new Bundle();
-            jogo.putInt("Tentativa", contaToque);
+            jogo.putInt("Tentativa", contJogada);
             r.putExtras(jogo);
             startActivity(r);
         }
@@ -238,6 +238,8 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener, R
                 compara(imagemImgTocado1,imagemImgTocado2);
             }
         }
+        contJogada++;
+
     }
 
     @Override
